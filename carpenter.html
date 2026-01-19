@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Angara Meher Baba Carpentry – Custom Woodwork & Furniture</title>
+  <style>
+    /* ... all CSS from previous version stays exactly the same ... */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body {
+      color: #222;
+      line-height: 1.6;
+      background-color: #f7f3ef;
+    }
+
+    header {
+      background: url("https://images.pexels.com/photos/3735410/pexels-photo-3735410.jpeg") center/cover no-repeat;
+      color: white;
+      min-height: 70vh;
+      position: relative;
+    }
+
+    header::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+    }
+
+    .navbar {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 7%;
+    }
+
+    .logo {
+      font-size: 1.4rem;
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+
+    .logo span {
+      color: #f0c674;
+    }
+
+    nav a {
+      margin-left: 1.5rem;
+      text-decoration: none;
+      color: #fff;
+      font-size: 0.95rem;
+      text-transform: uppercase;
+    }
+
+    nav a:hover {
+      color: #f0c674;
+    }
+
+    .hero {
+      position: relative;
+      z-index: 2;
+      padding: 5rem 7% 4rem;
+      max-width: 650px;
+    }
+
+    .hero h1 {
+      font-size: 2.8rem;
+      margin-bottom: 1rem;
+    }
+
+    .hero p {
+      font-size: 1.05rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-highlight {
+      color: #f0c674;
+      font-weight: bold;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .btn {
+      padding: 0.75rem 1.8rem;
+      border-radius: 3px;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .btn-primary {
+      background-color: #f0c674;
+      color: #222;
+    }
+
+    .btn-primary:hover {
+      background-color: #e0b35e;
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 2px solid #f0c674;
+      color: #f0c674;
+    }
+
+    .btn-outline:hover {
+      background: #f0c674;
+      color: #222;
+    }
+
+    main {
+      background-color: #f7f3ef;
+    }
+
+    section {
+      padding: 4rem 7%;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+
+    .section-title h2 {
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .section-title p {
+      font-size: 0.95rem;
+      color: #555;
+    }
+
+    .about-content {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .about-text,
+    .about-image {
+      flex: 1 1 280px;
+    }
+
+    .about-text p {
+      margin-bottom: 1rem;
+      font-size: 0.98rem;
+    }
+
+    .about-list {
+      list-style: none;
+      margin-top: 0.5rem;
+    }
+
+    .about-list li {
+      margin: 0.3rem 0;
+    }
+
+    .about-list span {
+      color: #b8860b;
+      margin-right: 0.4rem;
+      font-weight: bold;
+    }
+
+    .about-image img {
+      width: 100%;
+      border-radius: 6px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1.8rem;
+    }
+
+    .service-card {
+      background: #fff;
+      border-radius: 6px;
+      padding: 1.8rem 1.4rem;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      border-top: 4px solid #b8860b;
+    }
+
+    .service-card h3 {
+      margin-bottom: 0.6rem;
+      font-size: 1.2rem;
+    }
+
+    .service-card p {
+      font-size: 0.9rem;
+      color: #555;
+      margin-bottom: 0.5rem;
+    }
+
+    .service-card ul {
+      padding-left: 1.1rem;
+      font-size: 0.9rem;
+      color: #444;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 1.4rem;
+    }
+
+    .gallery-item {
+      overflow: hidden;
+      border-radius: 6px;
+      background: #ddd;
+      position: relative;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      display: block;
+      transition: transform 0.3s ease;
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.05);
+    }
+
+    .gallery-caption {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 0.5rem 0.8rem;
+      background: rgba(0, 0, 0, 0.55);
+      color: #fff;
+      font-size: 0.85rem;
+    }
+
+    .process-steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.5rem;
+      margin-top: 1rem;
+    }
+
+    .step {
+      background: #fff;
+      padding: 1.5rem 1.2rem;
+      border-radius: 6px;
+      border-left: 4px solid #b8860b;
+    }
+
+    .step-number {
+      font-weight: bold;
+      color: #b8860b;
+      margin-bottom: 0.4rem;
+      font-size: 0.9rem;
+    }
+
+    .step h3 {
+      font-size: 1.05rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .step p {
+      font-size: 0.9rem;
+      color: #555;
+    }
+
+    .testimonials {
+      background: #e6ded3;
+    }
+
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+      margin-top: 1.5rem;
+    }
+
+    .testimonial {
+      background: rgba(255, 255, 255, 0.8);
+      padding: 1.5rem 1.3rem;
+      border-radius: 6px;
+      border-left: 4px solid #b8860b;
+      font-size: 0.9rem;
+    }
+
+    .testimonial p {
+      margin-bottom: 0.7rem;
+    }
+
+    .testimonial .name {
+      font-weight: bold;
+      color: #333;
+    }
+
+    .testimonial .location {
+      font-size: 0.82rem;
+      color: #666;
+    }
+
+    .contact-wrapper {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1.3fr);
+      gap: 2.5rem;
+    }
+
+    .contact-form {
+      background: #fff;
+      padding: 1.8rem 1.4rem;
+      border-radius: 6px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+    }
+
+    .contact-form h3 {
+      margin-bottom: 1rem;
+      font-size: 1.2rem;
+    }
+
+    .form-group {
+      margin-bottom: 0.9rem;
+    }
+
+    label {
+      display: block;
+      font-size: 0.9rem;
+      margin-bottom: 0.3rem;
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      padding: 0.6rem 0.7rem;
+      border-radius: 4px;
+      border: 1px solid #ccc;
+      font-size: 0.9rem;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 90px;
+    }
+
+    .contact-info {
+      font-size: 0.95rem;
+    }
+
+    .contact-info h3 {
+      margin-bottom: 0.7rem;
+      font-size: 1.1rem;
+    }
+
+    .contact-info p {
+      margin-bottom: 0.5rem;
+    }
+
+    .contact-info strong {
+      color: #333;
+    }
+
+    .hours-table {
+      margin-top: 0.7rem;
+      font-size: 0.9rem;
+    }
+
+    .hours-table div {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 0.2rem;
+    }
+
+    footer {
+      background: #222;
+      color: #e6ded3;
+      text-align: center;
+      padding: 1.5rem 7%;
+      font-size: 0.85rem;
+    }
+
+    footer a {
+      color: #f0c674;
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 768px) {
+      .hero {
+        padding-top: 3.5rem;
+      }
+      .hero h1 {
+        font-size: 2.2rem;
+      }
+      nav a {
+        font-size: 0.8rem;
+      }
+      .contact-wrapper {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header id="home">
+    <div class="navbar">
+      <!-- Updated logo -->
+      <div class="logo">Angara <span>Meher</span> Baba Carpentry</div>
+      <nav>
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#gallery">Projects</a>
+        <a href="#process">Process</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+
+    <div class="hero">
+      <h1>Quality Carpentry Work in Sampara, Andhra Pradesh.</h1>
+      <p>
+        Custom furniture, doors, windows, cupboards and all types of woodwork for homes and small shops in and around Sampara.
+        Strong, neat work finished on time, using good quality material.
+      </p>
+      <p class="hero-highlight">
+        Work done directly by carpenter <strong>Angara Meher Baba</strong> with many years of local experience.
+      </p>
+      <div class="hero-cta">
+        <a href="#contact" class="btn btn-primary">Call for Free Estimate</a>
+        <a href="#services" class="btn btn-outline">View Services</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- About -->
+    <section id="about">
+      <div class="section-title">
+        <h2>About Angara Meher Baba</h2>
+        <p>Local carpenter in Sampara, Andhra Pradesh providing reliable, neat woodwork for your home and shop.</p>
+      </div>
+
+      <div class="about-content">
+        <div class="about-text">
+          <p>
+            <strong>Angara Meher Baba</strong> is an experienced carpenter based in Sampara, Andhra Pradesh.
+            He specialises in doors, windows, cupboards, modular-style shelves and custom furniture for houses and small businesses.
+          </p>
+          <p>
+            Every job is measured on-site and made to fit your exact space. From new construction to repairs and
+            replacements, work is planned clearly with you before starting so there are no surprises.
+          </p>
+          <ul class="about-list">
+            <li><span>•</span>On-site visit and measurements in and around Sampara</li>
+            <li><span>•</span>Good quality plywood and solid wood as per your budget</li>
+            <li><span>•</span>Transparent pricing and time estimate before work starts</li>
+            <li><span>•</span>Direct contact with carpenter – no middleman</li>
+          </ul>
+        </div>
+        <div class="about-image">
+          <img
+            src="https://images.pexels.com/photos/3696343/pexels-photo-3696343.jpeg"
+            alt="Carpenter working in a workshop"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services">
+      <div class="section-title">
+        <h2>Carpentry Services in Sampara</h2>
+        <p>Complete woodwork solutions for homes, shops and small offices in and around Sampara, Andhra Pradesh.</p>
+      </div>
+
+      <div class="services-grid">
+        <div class="service-card">
+          <h3>Doors & Windows</h3>
+          <p>
+            Strong and neat doors and windows made to size, including frames, shutters and fittings.
+          </p>
+          <ul>
+            <li>Main doors and bedroom doors</li>
+            <li>Window frames and shutters</li>
+            <li>Repairs and replacement of damaged doors</li>
+          </ul>
+        </div>
+
+        <div class="service-card">
+          <h3>Cupboards & Storage</h3>
+          <p>
+            Built-in storage for bedrooms, kitchen and hall to keep your home organised.
+          </p>
+          <ul>
+            <li>Bedroom wardrobes and loft cupboards</li>
+            <li>Kitchen overhead and below-counter cabinets</li>
+            <li>TV units, bookshelves and showcase units</li>
+          </ul>
+        </div>
+
+        <div class="service-card">
+          <h3>Custom Furniture</h3>
+          <p>
+            Furniture made according to your size and design, suitable for your house or shop.
+          </p>
+          <ul>
+            <li>Cots, tables and chairs</li>
+            <li>Office tables and counters</li>
+            <li>Shop racks and display units</li>
+          </ul>
+        </div>
+
+        <div class="service-card">
+          <h3>Repairs & Renovation</h3>
+          <p>
+            Repairing and improving existing woodwork to make it stronger and better looking.
+          </p>
+          <ul>
+            <li>Fixing loose doors, hinges and locks</li>
+            <li>Changing damaged plywood and laminates</li>
+            <li>Small renovation and modification work</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gallery (unchanged images, you can later replace with real photos) -->
+    <section id="gallery">
+      <div class="section-title">
+        <h2>Sample Projects</h2>
+        <p>Some examples of the type of work that can be done for your home or shop.</p>
+      </div>
+
+      <div class="gallery-grid">
+        <div class="gallery-item">
+          <img
+            src="https://images.pexels.com/photos/1080721/pexels-photo-1080721.jpeg"
+            alt="Custom wooden dining table"
+          />
+          <div class="gallery-caption">Solid wood dining table and chairs</div>
+        </div>
+
+        <div class="gallery-item">
+          <img
+            src="https://images.pexels.com/photos/8166084/pexels-photo-8166084.jpeg"
+            alt="Built-in wooden shelves"
+          />
+          <div class="gallery-caption">Wall-mounted TV unit with shelves</div>
+        </div>
+
+        <div class="gallery-item">
+          <img
+            src="https://images.pexels.com/photos/3735413/pexels-photo-3735413.jpeg"
+            alt="Carpenter measuring wood"
+          />
+          <div class="gallery-caption">On-site measurement and fitting</div>
+        </div>
+
+        <div class="gallery-item">
+          <img
+            src="https://images.pexels.com/photos/3831849/pexels-photo-3831849.jpeg"
+            alt="Wooden shelves and storage"
+          />
+          <div class="gallery-caption">Bedroom cupboard and storage shelves</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Process (kept general) -->
+    <section id="process">
+      <div class="section-title">
+        <h2>How the Work Happens</h2>
+        <p>Simple and clear steps from first call to finished work at your home.</p>
+      </div>
+
+      <div class="process-steps">
+        <div class="step">
+          <div class="step-number">Step 1</div>
+          <h3>Call & Discuss</h3>
+          <p>
+            You call and explain what work you need. Basic details like room size, type of work and budget are discussed.
+          </p>
+        </div>
+
+        <div class="step">
+          <div class="step-number">Step 2</div>
+          <h3>Site Visit & Estimate</h3>
+          <p>
+            Visit to your house or shop in Sampara or nearby area for proper measurements and final estimate.
+          </p>
+        </div>
+
+        <div class="step">
+          <div class="step-number">Step 3</div>
+          <h3>Material & Work</h3>
+          <p>
+            Material is purchased as per your choice and work is done neatly with regular updates on progress.
+          </p>
+        </div>
+
+        <div class="step">
+          <div class="step-number">Step 4</div>
+          <h3>Finishing & Handover</h3>
+          <p>
+            Final finishing, fittings and cleaning are done. Work is handed over only after your satisfaction.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials (generic, you can replace names later) -->
+    <section id="testimonials" class="testimonials">
+      <div class="section-title">
+        <h2>Customer Feedback</h2>
+        <p>Some words from people who got their work done.</p>
+      </div>
+
+      <div class="testimonials-grid">
+        <div class="testimonial">
+          <p>
+            “Our bedroom cupboards and cot were made exactly as we wanted. The work was clean and finished on time.”
+          </p>
+          <div class="name">Local Customer</div>
+          <div class="location">Sampara</div>
+        </div>
+
+        <div class="testimonial">
+          <p>
+            “He suggested a better design for our TV unit and it looks very nice now. Rates were reasonable.”
+          </p>
+          <div class="name">House Owner</div>
+          <div class="location">Nearby Village</div>
+        </div>
+
+        <div class="testimonial">
+          <p>
+            “Good finishing, polite behaviour and clear explanation of work. Happy with the carpentry work done.”
+          </p>
+          <div class="name">Shop Owner</div>
+          <div class="location">Andhra Pradesh</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+      <div class="section-title">
+        <h2>Contact & Free Estimate</h2>
+        <p>Call or send a message to get a free estimate for your carpentry work.</p>
+      </div>
+
+      <div class="contact-wrapper">
+        <div class="contact-form">
+         <div class="hero-cta">
+  <!-- Call button -->
+  <a href="tel:9849414674" class="btn btn-primary">Call 98494 14674</a>
+  <!-- WhatsApp button -->
+  <a href="https://wa.me/919849414674" class="btn btn-outline" target="_blank">
+    WhatsApp Message
+  </a>
+</div>
+
+            <div class="form-group">
+              <label for="phone">Phone *</label>
+              <input type="tel" id="phone" name="phone" placeholder="Your mobile number" required />
+            </div>
+
+            <div class="form-group">
+              <label for="location">Village / Area</label>
+              <input type="text" id="location" name="location" placeholder="Eg. Sampara, nearby village" />
+            </div>
+
+            <div class="form-group">
+              <label for="service">Type of Work</label>
+              <input
+                type="text"
+                id="service"
+                name="service"
+                placeholder="Eg. cupboard, doors, furniture, repair"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="message">Details</label>
+              <textarea
+                id="message"
+                name="message"
+                placeholder="Write short details about the work you need."
+              ></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Send Message</button>
+          </form>
+        </div>
+
+        <div class="contact-info">
+         <p>
+  <strong>Call:</strong>
+  <a href="tel:9849414674">98494 14674</a>
+</p>
+<p>
+  <strong>WhatsApp:</strong>
+  <a href="https://wa.me/919849414674" target="_blank">Chat on WhatsApp</a>
+</p>
+          <p><strong>Carpenter Name:</strong> Angara Meher Baba</p>
+          <p><strong>Location:</strong> Sampara, Andhra Pradesh</p>
+          <p><strong>Mobile:</strong> 98494 14674</p>
+          <p><strong>Service Area:</strong> Sampara and nearby villages in Andhra Pradesh</p>
+
+          <div class="hours-table">
+            <div><span>Mon – Sat</span><span>8:00 – 18:00</span></div>
+            <div><span>Sunday</span><span>On call / urgent work only</span></div>
+          </div>
+
+          <p style="margin-top: 1rem;">
+            You can call or WhatsApp on <strong>98494 14674</strong> and share photos or videos of the place
+            where you want the work.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    &copy; <span id="year"></span> Angara Meher Baba Carpentry, Sampara, Andhra Pradesh. All rights reserved.
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
